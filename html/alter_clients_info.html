@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>修改页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F4F7FA;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 40px;
+        }
+
+        form {
+            background-color: #fff;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.3);
+            width: 40%;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 200px;
+        }
+
+        button[type="submit"] {
+            background-color: #4d90fe;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+
+        }
+
+        button[type="submit"]:hover {
+            background-color: #4d90fe;
+
+
+        }
+    </style>
+</head>
+
+<body>
+<h1><em>修改用户信息</em></h1>
+
+<form method="post">
+    {% csrf_token %}
+    <label for="Cname">公司名称：</label>
+    <input type="text" id="Cname" name="Cname">
+
+    <label for="Maname">联系人名称：</label>
+    <input type="text" id="Maname" name="Maname">
+
+    <label for="Mapost">联系人职位：</label>
+    <input type="text" id="Mapost" name="Mapost">
+
+    <label for="Csite">地址：</label>
+    <input type="text" id="Csite" name="Csite">
+
+    <label for="Ccity">城市：</label>
+    <input type="text" id="Ccity" name="Ccity">
+
+    <label for="Carea">城区：</label>
+    <input type="text" id="Carea" name="Carea">
+
+    <label for="Ccode">邮政编码：</label>
+    <input type="text" id="Ccode" name="Ccode">
+
+    <label for="Ccnty">国家：</label>
+    <input type="text" id="Ccnty" name="Ccnty">
+
+    <label for="Cnumb">电话：</label>
+    <input type="text" id="Cnumb" name="Cnumb">
+
+    <label for="Cfax">传真：</label>
+    <input type="text" id="Cfax" name="Cfax">
+    <div style="text-align: center;">
+        <button type="submit">保存更改</button>
+    </div>
+</form>
+
+</body>
+
+</html>

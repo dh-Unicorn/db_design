@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="注册, 购物">
+    <meta name="description" content="注册页面">
+    <title>注册页面</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f3f7;
+            color: #333333;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        h3 {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        form {
+            margin: 30px auto;
+            max-width: 600px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .input-text {
+            display: block;
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s ease-in-out;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .input-text:focus {
+            outline: none;
+            border-color: #0077ff;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: none;
+            background-color: #0077ff;
+            color: #fff;
+            font-size: 16px;
+            font-weight: normal;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #005eff;
+        }
+    </style>
+</head>
+<body>
+<h3>填写信息不存在，请填写如下信息注册用户</h3>
+<form method="post" name="test" target="_self">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <th><label for="maname">公司名:</label></th>
+            <td><input type="text" id="maname" name="Cname" placeholder="请输入公司名" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="mapost">联系人名称:</label></th>
+            <td><input type="text" id="mapost" name="Maname" placeholder="请输入联系人名称" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="cname">联系人职务:</label></th>
+            <td><input type="text" id="mapost" name="Mpost" maxlength="5" placeholder="请输入联系人职务" class="input-text">
+            </td>
+        </tr>
+        <tr>
+            <th><label for="csite">地址:</label></th>
+            <td><input type="text" id="csite" name="Csite" placeholder="请输入地址" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="ccity">城市:</label></th>
+            <td><input type="text" id="ccity" name="Ccity" placeholder="请输入城市" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="carea">地区:</label></th>
+            <td><input type="text" id="carea" name="Carea" placeholder="请输入地区" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="carea">邮政编码:</label></th>
+            <td><input type="text" id="carea" name="Ccode" placeholder="请输入邮政编码" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="carea">国家:</label></th>
+            <td><input type="text" id="carea" name="Ccnty" placeholder="请输入国家" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="carea">电话号码:</label></th>
+            <td><input type="text" id="carea" name="Cnumb" placeholder="请输入电话号码" class="input-text"></td>
+        </tr>
+        <tr>
+            <th><label for="carea">传真:</label></th>
+            <td><input type="text" id="carea" name="Cfax" placeholder="请输入传真" class="input-text"></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <button type="submit" class="submit-btn"
+                        onclick="if(confirm('注册成功！恭喜您成为京宝购物的一员！让我们开启愉快的购物之旅吧！')) {
+                                        location.href=('购物页面.html')
+                                    }"
+                >完成注册！
+                </button>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>

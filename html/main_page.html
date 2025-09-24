@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主页</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f3f7;
+            color: #333333;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        table {
+            border: none;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+
+        td,
+        th {
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            width: 100px;
+        }
+
+        input[type=text] {
+            display: block;
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s ease-in-out;
+            font-size: 16px;
+            line-height: 1.5;
+            box-sizing: border-box;
+        }
+
+        input[type=text]:focus {
+            outline: none;
+            border-color: #0077ff;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #0077ff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        input[type=submit] {
+            display: block;
+            margin-top: 20px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            background-color: #0077ff;
+            color: #fff;
+            font-size: 16px;
+            font-weight: normal;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        input[type=submit]:hover {
+            background-color: #005eff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .logo-container {
+            width: 780px;
+            height: 780px;
+            border: 1px solid #ddd;
+            float: left;
+            overflow: hidden;
+        }
+
+        .slogan {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .slogan span {
+            color: #0077ff;
+        }
+
+        .submit-btn {
+            margin-left: 120px;
+            width: 120px;
+            height: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="slogan">
+    <span>京宝网络购物平台</span>
+</div>
+<div class="slogan">
+    <span>多！快！好！省！</span>理想生活上京宝！
+</div>
+<table>
+    <tr>
+        <td>
+            <div class="logo-container">
+                {% load static %}
+                <img src="{% static 'image/1.png' %}" alt="logo">
+            </div>
+        </td>
+        <td>
+            <form method="post" name="test" target="_self">
+                {% csrf_token %}
+                <table>
+                    <tr>
+                        <th>公司名:</th>
+                        <td><input type="text" name="Cname" placeholder="公司名"></td>
+                    </tr>
+                    <tr>
+                        <th>联系人名称:</th>
+                        <td><input type="text" name="Maname" placeholder="联系人名称"></td>
+                    </tr>
+                    <tr>
+                        <th>地址:</th>
+                        <td><input type="text" name="Csite" placeholder="地址"></td>
+                    </tr>
+                    <tr>
+                        <th>城市:</th>
+                        <td><input type="text" name="Ccity" placeholder="城市"></td>
+                    </tr>
+                    <tr>
+                        <th>地区:</th>
+                        <td><input type="text" name="Carea" placeholder="地区"></td>
+                    </tr>
+                </table>
+                <a href="/reg">没有账号？点我注册！</a>
+                <input type="submit" value="提交" class="submit-btn">
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

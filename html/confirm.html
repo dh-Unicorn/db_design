@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待收货订单页面</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            font-style: italic;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .button {
+            background-color: #1E90FF;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+
+        }
+
+        .button-container input[type="button"] {
+            background-color: #0077ff;
+            color: #fff;
+        }
+
+        table {
+            margin-top: 20px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: center;
+            padding: 10px;
+            font-size: 18px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #1E90FF;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div><input class="button" type="button" value="返回查询页面" onclick="window.history.back()"
+                name="return kinds"></div>
+
+    <h1>待收货订单</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>订单id</th>
+            <th>订购日期</th>
+            <th>发货日期</th>
+            <th>到货日期</th>
+            <th>货款确认日期</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in orders %}
+            {% if not item.Ono.Oconfirm %}
+                <tr>
+                    <td><a>{{ item.Ono.Ono }}</a></td>
+                    <td>{{ item.Ono.Oorder }}</td>
+                    <td>{{ item.Ono.Osend }}</td>
+                    <td>{{ item.Ono.Oarrive }}</td>
+                    <td>{{ item.Ono.Oconfirm }}</td>
+                    <form method="post" name="test" target="_self">
+                        {% csrf_token %}
+                        <td>
+                            <input type="hidden" name="Ono" value="{{ item.Ono.Ono }}">
+                            <button class="handle-btn" onclick="handleClick(this)">确认收货</button>
+                        </td>
+                    </form>
+                </tr>
+            {% endif %}
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function handleClick(button) {
+        let input = button.parentNode.querySelector('input[name="Ono"]');
+        let ono = input.value;
+        console.log(ono);
+    }
+</script>
+
+</body>
+
+</html>

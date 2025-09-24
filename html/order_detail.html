@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查询页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f3f7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #f2f3f7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        input[type="button"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .button-container {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .button-container a {
+            margin-right: 10px;
+            color: #0000ff;
+        }
+
+        .button-container input[type="button"] {
+            background-color: #0077ff;
+            color: #fff;
+        }
+
+        .back-btn a {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+
+        .back-btn a:hover {
+            background-color: #0069d9;
+        }
+    </style>
+</head>
+<body>
+<div><input class="back-btn" type="button" value="返回查询页面" onclick="window.history.back()"
+            name="return kinds" style="background-color:#007bff"></div>
+<table>
+    <tr>
+        <th>订单id</th>
+        <th>产品id</th>
+        <th>产品名</th>
+        <th>购买数量</th>
+    </tr>
+    <form>
+
+        {% for item in detail %}
+            {% if item.Pnum %}
+                <tr>
+                    <td><a>{{ item.Ono.Ono }}</a></td>
+                    <td>{{ item.Pno.Pno }}</td>
+                    <td>{{ item.Pno.Pname }}</td>
+                    <td>{{ item.Pnum }}</td>
+                </tr>
+            {% endif %}
+        {% endfor %}
+    </form>
+</table>
+</div>
+</body>
+</html>

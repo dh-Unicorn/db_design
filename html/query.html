@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查询页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f3f7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #f2f3f7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        input[type="button"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .button-container {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .button-container a {
+            margin-right: 10px;
+            color: #0000ff;
+        }
+
+        .button-container input[type="button"] {
+            background-color: #0077ff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>查询页-全部订单</h1>
+
+    <div class="button-container">
+        <a href="/{{ Cno }}/alter_info" style="position: absolute;left: 1%;">
+            <input type="button" value="修改用户信息" name="return change">
+        </a>
+
+        <a href="/{{ Cno }}/{{ Ono }}/kinds_buy">
+            <input type="button" value="返回类别页" name="return kinds">
+        </a>
+        <div style="text-align: right;">
+            <a href="{% url 'confirm' Cno=Cno %}">
+                <input type="button" value="待收货" name="待收货" class="button-blue">
+            </a>
+            <a href="{% url 'completed' Cno=Cno %}">
+                <input type="button" value="已完成" name="已完成" class="button-blue">
+            </a>
+        </div>
+    </div>
+</div>
+<table>
+    <tr>
+        <th>订单id</th>
+        <th>订购日期</th>
+        <th>发货日期</th>
+        <th>到货日期</th>
+        <th>货款确认日期</th>
+    </tr>
+    <form>
+
+        {% for item in orders %}
+            <tr>
+                <td><a href="/{{ Cno }}/{{ item.Ono.Ono }}/order_detail">{{ item.Ono.Ono }}</a></td>
+                <td>{{ item.Ono.Oorder }}</td>
+                <td>{{ item.Ono.Osend }}</td>
+                <td>{{ item.Ono.Oarrive }}</td>
+                <td>{{ item.Ono.Oconfirm }}</td>
+            </tr>
+        {% endfor %}
+    </form>
+
+</table>
+</div>
+</body>
+</html>

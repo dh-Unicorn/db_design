@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品页面</title>
+    <style>
+        .search1 {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: left;
+        }
+
+        body {
+
+            min-height: 100vh;
+            background: rgb(196, 241, 254);
+
+        }
+
+        .searchBox {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #4e65ff, #92effd);
+            display: flex;
+            justify-content: space-between;
+            transition: 0.5s;
+            overflow: hidden;
+            box-shadow: 0 25px 35px rgba(0, 0, 0, 0, 1);
+        }
+
+        .searchBox .search {
+            position: relative;
+            min-width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+
+            cursor: pointer;
+        }
+
+        .searchBox.active {
+            width: 360px;
+
+        }
+
+        .searchBox .close {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.25em;
+            scale: 0;
+        }
+
+        .searchBox.active.close {
+            scale: 1;
+            transition-delay: 0.5s;
+        }
+
+        .searchBox .searchInput {
+            position: absolute;
+            left: 60px;
+            width: calc(100% - 120px);
+            height: 100%;
+            line-height: 60px;
+        }
+
+        .searchBox .searchInput input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px;
+            outline: 0;
+            font-size: 1.25em;
+        }
+
+        .ask {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 23px;
+            color: rgb(236, 16, 225);
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f2f3f5;
+        }
+
+        .move2 {
+            position: absolute;
+            right: 310px;
+            top: 10px;
+            color: rgb(119, 144, 254);
+            font-size: 20px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .return-btn {
+            margin: 20px;
+            padding: 10px 20px;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+            background-color: rgb(78, 101, 255);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .return-btn:hover {
+            background-color: rgb(92, 122, 255);
+        }
+
+        .product-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 50px auto;
+        }
+
+        .product-card {
+            width: 400px;
+            height: 250px;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+            background-color: #1E90FF;
+        }
+
+        .product-card > h3 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .product-card > table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #fff;
+        }
+
+        .product-card > table td {
+            padding: 20px;
+            font-size: 18px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .product-card > table td:first-child {
+            font-weight: bold;
+
+        }
+
+        .gosearch-btn {
+            position: absolute;
+            right: 10%;
+            top: 1.3%;
+            padding: 10px 20px;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+            background-color: rgb(78, 101, 255);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .searchBox {
+            position: relative;
+            width: 260px;
+            height: 50px;
+        }
+
+        .searchBox.active .searchInput {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0px);
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+<form method="post" name="test" target="_self">
+    {% csrf_token %}
+    <div class="search1">
+        <div class="searchBox">
+            <div class="search">
+                <ion-icon name="search-outline"></ion-icon>
+            </div>
+            <div class="searchInput">
+                <input type="text" placeholder="请输入您要搜索的产品" name="searchInput">
+            </div>
+            <div class="close">
+                <ion-icon name="close-outline"></ion-icon>
+            </div>
+        </div>
+        <button type="submit" style="display:none;"></button> <!-- 提交表单用的按钮，不需要显示 -->
+        <script type="module"
+                src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule
+                src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        <script>
+            let searchBox = document.querySelector('.searchBox');
+            let inputBox = document.querySelector('input[name="searchInput"]');
+            inputBox.addEventListener('keyup', function (event) {
+                searchBox.classList.add('active');
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    let searchText = inputBox.value.trim();
+                    console.log(searchText);
+                }
+
+            });
+        </script>
+    </div>
+</form>
+
+<a href="/{{ Cno }}/query" class="gosearch-btn">点我查询订单！</a>
+
+<span class="move2">欢迎^__^</span>
+
+<div class="product-wrapper">
+
+    {% for item in kinds %}
+        <tr>
+            <div class="product-card">
+                <table>
+                    <tr>
+                        <img src="data:image/png;base64,{{ item.Kimage }}" style="height: 110px">
+                    </tr>
+                    <tr>
+                        <a href="/{{ Cno }}/{{ Ono }}/{{ item.Kno }}/pro_buy" style="font-size: larger;color: #fd7e14">
+                            类别名称：{{ item.Kname }}
+                        </a>
+                    </tr>
+                    <tr>
+                        <td name="Kexplain">说明：{{ item.Kexplain }}</td>
+                    </tr>
+                </table>
+            </div>
+        </tr>
+    {% endfor %}
+</div>
+</body>
+
+</html>

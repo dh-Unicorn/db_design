@@ -1,0 +1,124 @@
+--1订单建立
+CREATE PROCEDURE CreateOrder
+    @Ono INT,
+    @Oorder DATETIMEOFFSET(7),
+    @Oname NVARCHAR(80),
+    @Osite NVARCHAR(80),
+    @Ocity NVARCHAR(80),
+    @Oarea NVARCHAR(80),
+    @Ocode NVARCHAR(80),
+    @Ocnty NVARCHAR(80),
+    @Ofreight NUMERIC(14, 2)
+AS
+BEGIN
+    INSERT INTO assignment3_orders (Ono, Oorder, Oname, Osite, Ocity, Oarea, Ocode, Ocnty, Ofreight)
+    VALUES (@Ono, @Oorder, @Oname, @Osite, @Ocity, @Oarea, @Ocode, @Ocnty, @Ofreight);
+END;
+GO
+
+--2订单更新
+CREATE PROCEDURE UpdateOrder
+    @Ono INT,
+    @Osend DATETIMEOFFSET(7),
+    @Oarrive DATETIMEOFFSET(7),
+    @Oconfirm DATETIMEOFFSET(7),
+    @Ofreight NUMERIC(14, 2)
+AS
+BEGIN
+    UPDATE assignment3_orders
+    SET Osend = @Osend,
+        Oarrive = @Oarrive,
+        Oconfirm = @Oconfirm,
+        Ofreight = @Ofreight
+    WHERE Ono = @Ono;
+END;
+GO
+--3发货日期
+CREATE TRIGGER SetOrderDates
+    ON assignment3_orders
+    AFTER INSERT
+AS
+BEGIN
+    UPDATE assignment3_orders
+    SET Oorder = GETDATE()
+    WHERE Ono IN (SELECT Ono FROM inserted);
+END;
+GO
+
+--4到货日期
+CREATE TRIGGER SetArrivalDate
+    ON assignment3_orders
+    AFTER UPDATE
+AS
+BEGIN
+    IF UPDATE(Oarrive)
+    BEGIN
+        UPDATE assignment3_orders
+        SET Oarrive = GETDATE()
+        WHERE Ono IN (SELECT Ono FROM inserted);
+    END;
+END;
+GO
+
+--5货款确认日期
+CREATE TRIGGER SetPaymentConfirmationDate
+    ON assignment3_orders
+    AFTER UPDATE
+AS
+BEGIN
+    IF UPDATE(Oconfirm)
+    BEGIN
+        UPDATE assignment3_orders
+        SET Oconfirm = GETDATE()
+        WHERE Ono IN (SELECT Ono FROM inserted);
+    END;
+END;
+GO
+
+--6订单货物数量汇总
+CREATE PROCEDURE CalculateSumAndInsert
+AS
+BEGIN
+    -- 创建临时表存储计算结果
+    CREATE TABLE #TempSum
+    (
+        pno_id int,
+        pnum_sum int
+    );
+
+    -- 计算同 pno_id 值的 pnum 之和并插入临时表
+    INSERT INTO #TempSum (pno_id, pnum_sum)
+    SELECT pno_id, SUM(pnum) AS pnum_sum
+    FROM YourTable
+    GROUP BY pno_id;
+
+    -- 将计算结果插入另一个表的 num 列
+    INSERT INTO OtherTable (num)
+    SELECT pnum_sum
+    FROM #TempSum;
+
+    -- 删除临时表
+    DROP TABLE #TempSum;
+END;
+GO
+--EXEC CalculateSumAndInsert;
+
+--7订单货物较多
+CREATE TRIGGER CheckOrderQuantity
+ON assignment3_orders
+FOR INSERT, UPDATE
+AS
+BEGIN
+    IF EXISTS (
+        SELECT o.Ono_id
+        FROM assignment3_orders AS o
+        INNER JOIN inserted AS i ON o.Ono_id = i.Ono_id
+        INNER JOIN ProductTable AS p ON i.Pno_id = p.Pno_id
+        WHERE i.Pnum > p.StockQuantity
+    )
+    BEGIN
+        RAISERROR ('Order quantity exceeds stock quantity!', 16, 1);
+        ROLLBACK TRANSACTION; -- 如果需要，可以回滚事务
+    END;
+END;
+GO

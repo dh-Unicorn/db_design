@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>支付页面</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f2f3f5;
+        }
+
+        /* 标题样式 */
+        .page-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 2rem;
+            color: #333;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 80%;
+            margin: 2rem auto;
+            border-collapse: collapse;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #efefef;
+            vertical-align: middle;
+        }
+
+        th:first-child,
+        td:first-child {
+            text-align: left;
+        }
+
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* 选择框样式 */
+        select {
+            display: block;
+            width: 100%;
+            height: 2.6rem;
+            margin: 0;
+            padding: 0.3rem 0.6rem;
+            font-size: 1rem;
+            font-weight: normal;
+            line-height: 1.6rem;
+            color: #555;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            appearance: none;
+            outline: none;
+            transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        select:focus {
+            border-color: #4d90fe;
+            box-shadow: inset 0 1px 2px rgba(102, 175, 233, 0.6),
+            0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 按钮样式 */
+        .button {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin-top: 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            line-height: 1.2;
+            color: #fff;
+            background-color: #007bff;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .button:hover {
+            background-color: #0069d9;
+        }
+
+        /* 响应式布局 */
+        @media screen and (max-width: 768px) {
+            table {
+                width: 95%;
+                margin: 1rem auto;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            table {
+                width: 100%;
+                margin: 0.5rem auto;
+            }
+
+            th,
+            td {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<h1 class="page-title">支付订单确认</h1>
+<form method="post" name="test" target="_self">
+    {% csrf_token %}
+    <table>
+        <tbody>
+        <tr>
+            <th>发货地址</th>
+            <td>{{ send }}</td>
+        </tr>
+        <tr>
+            <th>收货地址</th>
+            <td>{{ Osite }}</td>
+        </tr>
+        <tr>
+            <th>数量</th>
+            <td><input type="number" min="1" value="1" name="buy_num"
+                       style="padding: 0.3rem 0.6rem; font-size: 1rem; font-weight: normal; color: #555; background-color: #fff; border: 1px solid #ccc; border-radius: 4px; appearance: none; outline: none; transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;">
+            </td>
+        </tr>
+        <tr>
+            <th>运费</th>
+            <td>{{ expense }}元</td>
+        </tr>
+        <tr>
+            <th>支付方式</th>
+            <td>
+                <select>
+                    <option>微信</option>
+                    <option>支付宝</option>
+                    <option>Visa</option>
+                    <option>银联卡</option>
+                </select>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <span style="position: absolute;left: 58%;">
+        <button class="button"
+                onclick="if(confirm('支付成功！感谢您的光临！')){location.href=('/{{ Cno }}/query')}">确认支付
+        </button>
+    </span>
+</form>
+<span style="position: absolute;left: 40%;">
+    <button class="button"
+            onclick="{location.href=('/{{ Cno }}/{{ Ono }}/kinds_buy')}">返回类别页面
+    </button>
+    </span>
+</body>
+</html>

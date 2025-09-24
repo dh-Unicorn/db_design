@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待收货订单页面</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            font-style: italic;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            background-color: #1E90FF;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        table {
+            margin-top: 20px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: center;
+            padding: 10px;
+            font-size: 18px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #1E90FF;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #000;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <a href="#" onclick="window.history.back()">
+        <a href="#" onclick="window.history.back()">
+            <button>返回查询页面</button>
+        </a>
+    </a>
+    <h1>已完成订单</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>订单id</th>
+            <th>订购日期</th>
+            <th>发货日期</th>
+            <th>到货日期</th>
+            <th>货款确认日期</th>
+        </tr>
+        </thead>
+        <tbody>
+        <form>
+
+            {% for item in orders %}
+                {% if item.Ono.Oconfirm %}
+                    <tr>
+                        <td><a>{{ item.Ono.Ono }}</a></td>
+                        <td>{{ item.Ono.Oorder }}</td>
+                        <td>{{ item.Ono.Osend }}</td>
+                        <td>{{ item.Ono.Oarrive }}</td>
+                        <td>{{ item.Ono.Oconfirm }}</td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </form>
+        </tbody>
+    </table>
+</div>
+</body>
+
+</html>

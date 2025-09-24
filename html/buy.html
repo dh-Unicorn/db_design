@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <table>
+        <thead>
+        <tr>
+            <th>编号</th>
+            <th>名称</th>
+            <th>单价</th>
+            <th>数量</th>
+            <th>库存</th>
+            <th>订购量</th>
+            <th>再订量</th>
+            <th>终端</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in product_list %}
+            <tr>
+                <td>{{ item.Pno }}</td>
+                <td>{{ item.Pname }}</td>
+                <td>{{ item.Price }}</td>
+                <td>{{ item.Qunit }}</td>
+                <td>{{ item.Qinve }}</td>
+                <td>{{ item.Qorde }}</td>
+                <td>{{ item.Qreor }}</td>
+                <td>{{ item.Terminal }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
